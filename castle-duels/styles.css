@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 60%, #90EE90 60%, #90EE90 100%);
+    overflow: hidden;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Status Panels */
+.status-panel {
+    position: absolute;
+    background: rgba(173, 216, 230, 0.9);
+    border: 3px solid #000;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    min-width: 220px;
+}
+
+#player-status {
+    top: 10px;
+    left: 10px;
+}
+
+#enemy-status {
+    top: 10px;
+    right: 10px;
+}
+
+.status-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+    text-decoration: underline;
+}
+
+.stat {
+    margin: 4px 0;
+}
+
+.stat span {
+    color: #600;
+}
+
+/* Spell Panel */
+#spell-panel {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.spell-title {
+    color: #8B0000;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+#spell-input {
+    padding: 8px;
+    font-size: 14px;
+    border: 2px solid #000;
+    background: rgba(255, 255, 255, 0.9);
+    width: 200px;
+}
+
+/* Production Panel */
+#production-panel {
+    position: absolute;
+    left: 20px;
+    top: 180px;
+}
+
+.production-title {
+    color: #8B0000;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.unit-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 180px;
+    padding: 10px;
+    margin: 10px 0;
+    background: rgba(200, 220, 255, 0.95);
+    border: 2px solid #000;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.unit-button:hover {
+    background: rgba(180, 200, 255, 0.95);
+    transform: scale(1.05);
+}
+
+.unit-button:active {
+    transform: scale(0.95);
+}
+
+.unit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.unit-button .cost {
+    color: #8B0000;
+    font-size: 14px;
+}
+
+/* Castle Upgrades */
+#castle-panel {
+    position: absolute;
+    left: 20px;
+    bottom: 150px;
+}
+
+.upgrade-button {
+    display: block;
+    width: 180px;
+    padding: 12px;
+    margin: 8px 0;
+    background: rgba(255, 100, 100, 0.9);
+    border: 2px solid #000;
+    color: #000;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upgrade-button:hover {
+    background: rgba(255, 80, 80, 0.9);
+    transform: scale(1.05);
+}
+
+.upgrade-button:active {
+    transform: scale(0.95);
+}
+
+.upgrade-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Message Panel */
+#message-panel {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    display: none;
+}
+
+#message-panel.show {
+    display: block;
+    animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .status-panel {
+        font-size: 11px;
+        min-width: 160px;
+        padding: 8px;
+    }
+
+    .unit-button, .upgrade-button {
+        width: 140px;
+        font-size: 11px;
+        padding: 8px;
+    }
+}

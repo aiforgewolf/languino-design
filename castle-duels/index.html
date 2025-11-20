@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castle Duels - Strategická hra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Player Status Panel -->
+        <div id="player-status" class="status-panel">
+            <div class="status-title">Váš hrad:</div>
+            <div class="stat">Hrad: <span id="player-castle-hp">10000</span></div>
+            <div class="stat">Suroviny: <span id="player-resources">607</span></div>
+            <div class="stat">Důly: <span id="player-mines">1</span></div>
+            <div class="stat">Rytíři stát-životy: <span id="player-knights">10</span></div>
+            <div class="stat">Kvalita zígu: <span id="player-quality">50</span></div>
+            <div class="stat">Mana: <span id="player-mana">0</span></div>
+        </div>
+
+        <!-- Enemy Status Panel -->
+        <div id="enemy-status" class="status-panel">
+            <div class="status-title">Nepřítel:</div>
+            <div class="stat">Hrad: <span id="enemy-castle-hp">5000</span></div>
+            <div class="stat">Suroviny: <span id="enemy-resources">224</span></div>
+            <div class="stat">Síla: <span id="enemy-strength">415</span></div>
+            <div class="stat">Jednotky: <span id="enemy-units">1</span></div>
+        </div>
+
+        <!-- Global Spells Input -->
+        <div id="spell-panel">
+            <div class="spell-title">Globální kouzla:</div>
+            <input type="text" id="spell-input" placeholder="Zadovny">
+        </div>
+
+        <!-- Unit Production Panel -->
+        <div id="production-panel">
+            <div class="production-title">Ceny:</div>
+            <button id="btn-knight" class="unit-button">
+                <span>Koupit nový díl</span>
+                <span class="cost">1000</span>
+            </button>
+            <button id="btn-archer" class="unit-button">
+                <span>Koupit rytíře</span>
+                <span class="cost">500</span>
+            </button>
+            <button id="btn-spearman" class="unit-button">
+                <span>Vylepšit rytíře</span>
+                <span class="cost">300</span>
+            </button>
+        </div>
+
+        <!-- Castle Upgrades -->
+        <div id="castle-panel">
+            <button id="btn-upgrade-castle" class="upgrade-button">Upgradovat hrad</button>
+            <button id="btn-build-wall" class="upgrade-button">Postavit hradbu</button>
+        </div>
+
+        <!-- Game Messages -->
+        <div id="message-panel"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/units.js"></script>
+    <script src="js/castle.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
