@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Languino - Your Digital Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 4H20L26 10V28H6V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 4V10H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 16H22M10 20H22M10 24H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Languino</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Library</a>
+                <a href="#" class="nav-link">Continue Reading</a>
+                <a href="#" class="nav-link">Favorites</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+                        <path d="M13 13L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="themeToggle">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="hero-section">
+                <h1>Welcome back, Reader</h1>
+                <p class="subtitle">Continue your journey through stories</p>
+            </section>
+
+            <section class="continue-reading">
+                <h2 class="section-title">Continue Reading</h2>
+                <div class="reading-card">
+                    <div class="book-cover-small">
+                        <div class="cover-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <span class="cover-text">The Great Gatsby</span>
+                        </div>
+                    </div>
+                    <div class="reading-info">
+                        <h3>The Great Gatsby</h3>
+                        <p class="author">F. Scott Fitzgerald</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 67%"></div>
+                        </div>
+                        <p class="progress-text">Chapter 7 • 67% complete</p>
+                    </div>
+                    <button class="btn-primary">Continue</button>
+                </div>
+            </section>
+
+            <section class="library-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Library</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <rect x="2" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                                <rect x="11" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                                <rect x="2" y="11" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                                <rect x="11" y="11" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M2 5H18M2 10H18M2 15H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="books-grid" id="booksGrid">
+                    <!-- Book Card 1 -->
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <div class="cover-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <span class="cover-text">The Great Gatsby</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="action-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 2L10 6L14 6.5L11 9.5L11.5 14L8 12L4.5 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <a href="reader.html" class="action-btn primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 2H13V14H3V2Z" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M6 5H10M6 8H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">The Great Gatsby</h3>
+                            <p class="book-author">F. Scott Fitzgerald</p>
+                            <div class="book-meta">
+                                <span class="book-progress">67%</span>
+                                <span class="book-time">2h left</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 2 -->
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <div class="cover-placeholder" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <span class="cover-text">1984</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="action-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 2L10 6L14 6.5L11 9.5L11.5 14L8 12L4.5 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <a href="reader.html" class="action-btn primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 2H13V14H3V2Z" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M6 5H10M6 8H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">1984</h3>
+                            <p class="book-author">George Orwell</p>
+                            <div class="book-meta">
+                                <span class="book-progress">0%</span>
+                                <span class="book-time">8h left</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 3 -->
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <div class="cover-placeholder" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <span class="cover-text">To Kill a Mockingbird</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="action-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 2L10 6L14 6.5L11 9.5L11.5 14L8 12L4.5 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <a href="reader.html" class="action-btn primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 2H13V14H3V2Z" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M6 5H10M6 8H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">To Kill a Mockingbird</h3>
+                            <p class="book-author">Harper Lee</p>
+                            <div class="book-meta">
+                                <span class="book-progress">100%</span>
+                                <span class="book-time">Finished</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 4 -->
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <div class="cover-placeholder" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                <span class="cover-text">Pride and Prejudice</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="action-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 2L10 6L14 6.5L11 9.5L11.5 14L8 12L4.5 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <a href="reader.html" class="action-btn primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 2H13V14H3V2Z" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M6 5H10M6 8H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">Pride and Prejudice</h3>
+                            <p class="book-author">Jane Austen</p>
+                            <div class="book-meta">
+                                <span class="book-progress">34%</span>
+                                <span class="book-time">5h left</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 5 -->
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <div class="cover-placeholder" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                                <span class="cover-text">The Catcher in the Rye</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="action-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 2L10 6L14 6.5L11 9.5L11.5 14L8 12L4.5 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <a href="reader.html" class="action-btn primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 2H13V14H3V2Z" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M6 5H10M6 8H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">The Catcher in the Rye</h3>
+                            <p class="book-author">J.D. Salinger</p>
+                            <div class="book-meta">
+                                <span class="book-progress">12%</span>
+                                <span class="book-time">6h left</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 6 -->
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <div class="cover-placeholder" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                                <span class="cover-text">Brave New World</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="action-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 2L10 6L14 6.5L11 9.5L11.5 14L8 12L4.5 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <a href="reader.html" class="action-btn primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 2H13V14H3V2Z" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M6 5H10M6 8H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">Brave New World</h3>
+                            <p class="book-author">Aldous Huxley</p>
+                            <div class="book-meta">
+                                <span class="book-progress">0%</span>
+                                <span class="book-time">7h left</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="library.js"></script>
+</body>
+</html>
